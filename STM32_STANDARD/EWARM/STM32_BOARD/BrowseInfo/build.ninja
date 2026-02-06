@@ -1,0 +1,163 @@
+##IAR Ninja build file
+
+
+#Rules
+rule COMPILER_XCL
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\XclFileGenerator.exe $xclcommand -f "$rspfile_name"
+  description = IAR_NEW_TOOL+++COMPILER_XCL+++$in+++"C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\XclFileGenerator.exe" $flags
+  rspfile = $rspfile_name
+  rspfile_content = $flags
+
+rule INDEXER
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\SourceIndexer.exe $flags
+  depfile = $out.dep
+  description = IAR_NEW_TOOL+++INDEXER+++$out+++"C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\SourceIndexer.exe" $flags
+
+rule MAKEBROWSE
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\makeBrowseData.exe $flags
+  description = IAR_NEW_TOOL+++MAKEBROWSE+++$out+++"C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\makeBrowseData.exe" $flags
+
+rule PDBLINK
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\PbdLink.exe $flags
+  description = IAR_NEW_TOOL+++PDBLINK+++$out+++"C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\PbdLink.exe" $flags
+
+
+
+#Build steps
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\App.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\App.cpp" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\App.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\App.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\App.cpp" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\App.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\App.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\Feedback.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\Feedback.cpp" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\Feedback.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\Feedback.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\Feedback.cpp" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\Feedback.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\Feedback.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\GpioPin.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\GpioPin.cpp" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\GpioPin.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\GpioPin.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\GpioPin.cpp" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\GpioPin.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\GpioPin.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\LedBoard.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\LedBoard.cpp" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\LedBoard.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\LedBoard.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\LedBoard.cpp" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\LedBoard.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\LedBoard.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\main.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\main.cpp" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\main.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\main.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\main.cpp" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\main.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\main.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\ModbusDMA.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\ModbusDMA.cpp" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\ModbusDMA.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\ModbusDMA.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\ModbusDMA.cpp" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\ModbusDMA.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\ModbusDMA.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RFInput.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\RFInput.cpp" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RFInput.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RFInput.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\RFInput.cpp" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RFInput.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RFInput.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RTC_DS1307.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\RTC_DS1307.cpp" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RTC_DS1307.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RTC_DS1307.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\RTC_DS1307.cpp" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RTC_DS1307.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RTC_DS1307.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SoftI2C.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\SoftI2C.cpp" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SoftI2C.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SoftI2C.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\SoftI2C.cpp" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SoftI2C.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SoftI2C.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\stm32f1xx_it.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\stm32f1xx_it.c" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\stm32f1xx_it.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\stm32f1xx_it.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\stm32f1xx_it.c" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\stm32f1xx_it.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\stm32f1xx_it.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SystemUtils.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\SystemUtils.cpp" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SystemUtils.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SystemUtils.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\SystemUtils.cpp" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SystemUtils.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SystemUtils.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Drivers\CMSIS\system_stm32f1xx.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\system_stm32f1xx.c" -xcl_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Drivers\CMSIS\system_stm32f1xx.xcl" -macro_file "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Drivers\CMSIS\system_stm32f1xx.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\Core\Src\system_stm32f1xx.c" -D USE_HAL_DRIVER -D STM32F103xE -o "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Drivers\CMSIS" --debug --endian=little --cpu=Cortex-M3 -e --fpu=None --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Full.h" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Core/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/STM32F1xx_HAL_Driver/Inc\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Device/ST/STM32F1xx/Include\\" -I "D$:\IAR$ workspace\STM32_STANDARD\EWARM/../Drivers/CMSIS/Include\\" -Ohz --c++ --no_exceptions --no_rtti -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\Core\Include\\" -I "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\CMSIS\DSP\Include\\" --predef_macros "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Drivers\CMSIS\system_stm32f1xx.tmp"
+  rspfile_name = D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Drivers\CMSIS\system_stm32f1xx.xcl.rsp
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\App.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\App.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\App.cpp
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\App.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\App.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\Feedback.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\Feedback.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\Feedback.cpp
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\Feedback.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\Feedback.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\GpioPin.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\GpioPin.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\GpioPin.cpp
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\GpioPin.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\GpioPin.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\LedBoard.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\LedBoard.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\LedBoard.cpp
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\LedBoard.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\LedBoard.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\main.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\main.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\main.cpp
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\main.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\main.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\ModbusDMA.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\ModbusDMA.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\ModbusDMA.cpp
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\ModbusDMA.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\ModbusDMA.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RFInput.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RFInput.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\RFInput.cpp
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RFInput.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RFInput.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RTC_DS1307.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RTC_DS1307.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\RTC_DS1307.cpp
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RTC_DS1307.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RTC_DS1307.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SoftI2C.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SoftI2C.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\SoftI2C.cpp
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SoftI2C.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SoftI2C.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\stm32f1xx_it.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\stm32f1xx_it.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\stm32f1xx_it.c
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\stm32f1xx_it.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\stm32f1xx_it.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SystemUtils.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SystemUtils.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\SystemUtils.cpp
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SystemUtils.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SystemUtils.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Drivers\CMSIS\system_stm32f1xx.pbi : INDEXER D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Drivers\CMSIS\system_stm32f1xx.xcl |  $
+D$:\IAR$ workspace\STM32_STANDARD\Core\Src\system_stm32f1xx.c
+  flags = "-out=D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Drivers\CMSIS\system_stm32f1xx.pbi" -f "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Drivers\CMSIS\system_stm32f1xx.xcl"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD.pbw : MAKEBROWSE D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD.pbd
+  flags = "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD.pbd" -output "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD.pbw"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part0.pbi : PDBLINK D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\App.pbi |  $
+D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\Feedback.pbi $
+D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\GpioPin.pbi
+  flags = -M "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part0.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\App.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\Feedback.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\GpioPin.pbi"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part1.pbi : PDBLINK D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\LedBoard.pbi |  $
+D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\main.pbi $
+D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\ModbusDMA.pbi
+  flags = -M "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part1.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\LedBoard.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\main.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\ModbusDMA.pbi"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part2.pbi : PDBLINK D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RFInput.pbi |  $
+D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RTC_DS1307.pbi $
+D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SoftI2C.pbi
+  flags = -M "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part2.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RFInput.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\RTC_DS1307.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SoftI2C.pbi"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part3.pbi : PDBLINK D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\stm32f1xx_it.pbi |  $
+D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SystemUtils.pbi $
+D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Drivers\CMSIS\system_stm32f1xx.pbi
+  flags = -M "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part3.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\stm32f1xx_it.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Application\User\Core\SystemUtils.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\Drivers\CMSIS\system_stm32f1xx.pbi"
+
+build D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD.pbd : PDBLINK D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part0.pbi |  $
+D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part1.pbi $
+D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part2.pbi $
+D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part3.pbi
+  flags = -M "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD.pbd" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part0.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part1.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part2.pbi" "D$:\IAR$ workspace\STM32_STANDARD\EWARM\STM32_BOARD\BrowseInfo\STM32_BOARD_part3.pbi"
+

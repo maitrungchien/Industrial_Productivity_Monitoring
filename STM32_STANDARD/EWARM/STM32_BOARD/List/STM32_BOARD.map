@@ -1,0 +1,586 @@
+###############################################################################
+#
+# IAR ELF Linker V9.10.2.313/W64 for ARM                  05/Feb/2026  09:22:35
+# Copyright 2007-2021 IAR Systems AB.
+#
+#    Output file  =
+#        D:\IAR workspace\STM32_STANDARD\EWARM\STM32_BOARD\Exe\STM32_BOARD.out
+#    Map file     =
+#        D:\IAR workspace\STM32_STANDARD\EWARM\STM32_BOARD\List\STM32_BOARD.map
+#    Command line =
+#        -f "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Exe\STM32_BOARD.out.rsp"
+#        ("D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core\App.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core\Feedback.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core\GpioPin.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core\LedBoard.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core\main.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core\ModbusDMA.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core\RFInput.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core\RTC_DS1307.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core\SoftI2C.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Drivers\CMSIS\startup_stm32f103xe.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core\stm32f1xx_it.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Drivers\CMSIS\system_stm32f1xx.o"
+#        "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core\SystemUtils.o"
+#        --no_out_extension -o "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\Exe\STM32_BOARD.out"
+#        --redirect _Printf=_PrintfFullNoMb --redirect _Scanf=_ScanfFullNoMb
+#        --map "D:\IAR
+#        workspace\STM32_STANDARD\EWARM\STM32_BOARD\List\STM32_BOARD.map"
+#        --config "C:\Program Files\IAR Systems\Embedded Workbench
+#        9.0\arm\config\linker\ST\stm32f103xC.icf" --semihosting --entry
+#        __iar_program_start --vfe --text_out locale)
+#
+###############################################################################
+
+*******************************************************************************
+*** RUNTIME MODEL ATTRIBUTES
+***
+
+CppFlavor                     = *
+__CPP_Exceptions              = Disabled
+__CPP_Language                = C++14
+__SystemLibrary               = DLib
+__dlib_dynamic_initialization = normal
+__dlib_version                = 6
+
+
+*******************************************************************************
+*** HEAP SELECTION
+***
+
+The basic heap was selected because no calls to memory allocation
+functions were found in the application outside of system library
+functions, and there are calls to deallocation functions in the
+application.
+
+
+*******************************************************************************
+*** PLACEMENT SUMMARY
+***
+
+"A0":  place at address 0x800'0000 { ro section .intvec };
+"P1":  place in [from 0x800'0000 to 0x803'ffff] { ro };
+define block CSTACK with size = 4K, alignment = 8 { };
+define block HEAP with size = 4K, alignment = 8 { };
+"P2":  place in [from 0x2000'0000 to 0x2000'bfff] {
+          rw, block CSTACK, block HEAP };
+initialize by copy { rw };
+
+  Section                Kind         Address    Size  Object
+  -------                ----         -------    ----  ------
+"A0":                                           0x130
+  .intvec                ro code   0x800'0000   0x130  startup_stm32f103xe.o [2]
+                                 - 0x800'0130   0x130
+
+"P1":                                          0x2814
+  .text                  ro code   0x800'0130   0xfd4  App.o [1]
+  .text                  ro code   0x800'1104   0x1f0  RTC_DS1307.o [1]
+  .text                  ro code   0x800'12f4    0xd4  SystemUtils.o [1]
+  .text                  ro code   0x800'13c8   0x132  Feedback.o [1]
+  .text                  ro code   0x800'14fa    0x2a  copy_init3.o [4]
+  .text                  ro code   0x800'1524   0x106  I64DivMod_small.o [4]
+  .rodata                const     0x800'162a     0x1  unwind_debug.o [5]
+  .text                  ro code   0x800'162c   0x534  ModbusDMA.o [1]
+  .text                  ro code   0x800'1b60   0x44a  LedBoard.o [1]
+  .text                  ro code   0x800'1faa   0x164  SoftI2C.o [1]
+  .text                  ro code   0x800'2110    0x5e  GpioPin.o [1]
+  .text                  ro code   0x800'2170     0x2  I64DivZer.o [4]
+  .text                  ro code   0x800'2174     0x6  ABImemclr.o [4]
+  .text                  ro code   0x800'217a     0x8  ModbusDMA.o [1]
+  .text                  ro code   0x800'2182    0x10  SoftI2C.o [1]
+  .text                  ro code   0x800'2194    0x5e  ABImemset.o [4]
+  .text                  ro code   0x800'21f4   0x264  main.o [1]
+  .text                  ro code   0x800'2458   0x20c  RFInput.o [1]
+  .rodata                const     0x800'2664    0x80  App.o [1]
+  .rodata                const     0x800'26e4    0x38  App.o [1]
+  .text                  ro code   0x800'271c    0x38  zero_init3.o [4]
+  .text                  ro code   0x800'2754    0x28  data_init.o [4]
+  .iar.init_table        const     0x800'277c    0x28  - Linker created -
+  .text                  ro code   0x800'27a4    0x20  cmain_call_ctors.o [4]
+  .text                  ro code   0x800'27c4    0x18  cppinit.o [3]
+  .text                  ro code   0x800'27dc    0x1e  cmain.o [4]
+  .text                  ro code   0x800'27fa     0x4  low_level_init.o [3]
+  .text                  ro code   0x800'27fe     0x4  exit.o [3]
+  .text                  ro code   0x800'2804     0xa  cexit.o [4]
+  .text                  ro code   0x800'2810    0x14  exit.o [5]
+  .text                  ro code   0x800'2824    0x1c  cstartup_M.o [4]
+  .text                  ro code   0x800'2840    0x10  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2850    0x10  stm32f1xx_it.o [1]
+  Initializer bytes      const     0x800'2860     0x8  <for P2-1>
+  .text                  ro code   0x800'2868     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'286c     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2870     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2874     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2878     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'287c     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2880     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2884     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2888     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'288c     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2890     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2894     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2898     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'289c     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28a0     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28a4     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28a8     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28ac     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28b0     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28b4     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28b8     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28bc     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28c0     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28c4     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28c8     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28cc     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28d0     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28d4     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28d8     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28dc     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28e0     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28e4     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28e8     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28ec     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28f0     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28f4     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28f8     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'28fc     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2900     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2904     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2908     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'290c     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2910     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2914     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2918     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'291c     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2920     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2924     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2928     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'292c     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2930     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2934     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'2938     0x4  startup_stm32f103xe.o [2]
+  .text                  ro code   0x800'293c     0x4  system_stm32f1xx.o [2]
+  SHT$$PREINIT_ARRAY               0x800'2940     0x0  <Block>
+  SHT$$INIT_ARRAY                  0x800'2940     0x4  <Block>
+    .init_array          const     0x800'2940     0x4  main.o [1]
+  __iar_tls$$INIT_ARRAY            0x800'2944     0x0  <Block>
+  .rodata                const     0x800'2944     0x0  zero_init3.o [4]
+  .rodata                const     0x800'2944     0x0  copy_init3.o [4]
+                                 - 0x800'2944  0x2814
+
+"P2", part 1 of 3:                                0x8
+  P2-1                            0x2000'0000     0x8  <Init block>
+    .data                inited   0x2000'0000     0x4  main.o [1]
+    .data                inited   0x2000'0004     0x4  main.o [1]
+                                - 0x2000'0008     0x8
+
+"P2", part 2 of 3:                              0x7ec
+  .bss                   zero     0x2000'0008   0x664  main.o [1]
+  .bss                   zero     0x2000'066c   0x100  LedBoard.o [1]
+  .bss                   zero     0x2000'076c    0x60  main.o [1]
+  .bss                   zero     0x2000'07cc     0x8  App.o [1]
+  .bss                   zero     0x2000'07d4     0x8  App.o [1]
+  .bss                   zero     0x2000'07dc     0x8  RFInput.o [1]
+  .bss                   zero     0x2000'07e4     0x4  App.o [1]
+  .bss                   zero     0x2000'07e8     0x4  App.o [1]
+  .bss                   zero     0x2000'07ec     0x4  SystemUtils.o [1]
+  .bss                   zero     0x2000'07f0     0x1  LedBoard.o [1]
+                                - 0x2000'07f1   0x7e9
+
+"P2", part 3 of 3:                             0x1000
+  CSTACK                          0x2000'07f8  0x1000  <Block>
+    CSTACK               uninit   0x2000'07f8  0x1000  <Block tail>
+                                - 0x2000'17f8  0x1000
+
+Unused ranges:
+
+         From           To      Size
+         ----           --      ----
+   0x800'2944   0x803'ffff  0x3'd6bc
+  0x2000'07f4  0x2000'07f7       0x4
+  0x2000'17f8  0x2000'bfff    0xa808
+
+
+*******************************************************************************
+*** INIT TABLE
+***
+
+          Address      Size
+          -------      ----
+Zero (__iar_zero_init3)
+    1 destination range, total size 0x7e9:
+          0x2000'0008  0x7e9
+
+Copy (__iar_copy_init3)
+    1 source range, total size 0x8:
+           0x800'2860    0x8
+    1 destination range, total size 0x8:
+          0x2000'0000    0x8
+
+Extra (__iar_cstart_call_ctors)
+
+
+
+*******************************************************************************
+*** MODULE SUMMARY
+***
+
+    Module                 ro code  ro data  rw data
+    ------                 -------  -------  -------
+command line/config:
+    ------------------------------------------------
+    Total:
+
+D:\IAR workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core: [1]
+    App.o                    4'052      184       24
+    Feedback.o                 306
+    GpioPin.o                   94
+    LedBoard.o               1'098               257
+    ModbusDMA.o              1'340
+    RFInput.o                  524                 8
+    RTC_DS1307.o               496
+    SoftI2C.o                  372
+    SystemUtils.o              212                 4
+    main.o                     612       12    1'740
+    stm32f1xx_it.o              16
+    ------------------------------------------------
+    Total:                   9'122      196    2'033
+
+D:\IAR workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Drivers\CMSIS: [2]
+    startup_stm32f103xe.o      532
+    system_stm32f1xx.o           4
+    ------------------------------------------------
+    Total:                     536
+
+dl7M_tln.a: [3]
+    cppinit.o                   24
+    exit.o                       4
+    low_level_init.o             4
+    ------------------------------------------------
+    Total:                      32
+
+rt7M_tl.a: [4]
+    ABImemclr.o                  6
+    ABImemset.o                 94
+    I64DivMod_small.o          262
+    I64DivZer.o                  2
+    cexit.o                     10
+    cmain.o                     30
+    cmain_call_ctors.o          32
+    copy_init3.o                42
+    cstartup_M.o                28
+    data_init.o                 40
+    zero_init3.o                56
+    ------------------------------------------------
+    Total:                     602
+
+shb_l.a: [5]
+    exit.o                      20
+    unwind_debug.o                        1
+    ------------------------------------------------
+    Total:                      20        1
+
+    Gaps                        15
+    Linker created                       40    4'096
+----------------------------------------------------
+    Grand Total:            10'327      237    6'129
+
+
+*******************************************************************************
+*** ENTRY LIST
+***
+
+Entry                       Address   Size  Type      Object
+-----                       -------   ----  ----      ------
+.iar.init_table$$Base    0x800'277c          --   Gb  - Linker created -
+.iar.init_table$$Limit   0x800'27a4          --   Gb  - Linker created -
+?main                    0x800'27dd         Code  Gb  cmain.o [4]
+App::CMD_HANDLER_LUT     0x800'2664   0x80  Data  Gb  App.o [1]
+App::DATA_CHANGE_PIPELINE
+                         0x800'10e4   0x20  Data  Gb  App.o [1]
+App::KEY_LUT             0x800'10bc   0x10  Data  Gb  App.o [1]
+App::LIMIT_LUT           0x800'10cc   0x10  Data  Gb  App.o [1]
+App::STATE_TO_MB_MAP     0x800'10dc    0x8  Data  Gb  App.o [1]
+App::actionClock()       0x800'05a1    0xc  Code  Gb  App.o [1]
+App::actionSetS1()       0x800'05bd    0x4  Code  Gb  App.o [1]
+App::actionSetS2()       0x800'05c1    0x4  Code  Gb  App.o [1]
+App::actionSetS3()       0x800'05c5    0x4  Code  Gb  App.o [1]
+App::actionSetTarget()   0x800'05cd    0x4  Code  Gb  App.o [1]
+App::actionSetTime()     0x800'05c9    0x4  Code  Gb  App.o [1]
+App::actionTest()        0x800'05ad   0x10  Code  Gb  App.o [1]
+App::actionView1()       0x800'057d    0xc  Code  Gb  App.o [1]
+App::actionView2()       0x800'0589    0xc  Code  Gb  App.o [1]
+App::actionView3()       0x800'0595    0xc  Code  Gb  App.o [1]
+App::checkProductionButton()
+                         0x800'0f51   0x66  Code  Gb  App.o [1]
+App::checkProductionButton()::lastDebounceTime
+                        0x2000'07d8    0x4  Data  Lc  App.o [1]
+App::checkProductionButton()::lastRawReading
+                        0x2000'07d5    0x1  Data  Lc  App.o [1]
+App::checkProductionButton()::stableState
+                        0x2000'07d4    0x1  Data  Lc  App.o [1]
+App::checkShiftLogic(unsigned short, unsigned short, unsigned short, unsigned short, unsigned short, unsigned short)
+                         0x800'0263   0x68  Code  Gb  App.o [1]
+App::enterSetting(State)
+                         0x800'0a37   0x8a  Code  Gb  App.o [1]
+App::getKeyVal(unsigned char)
+                         0x800'0453   0x12  Code  Gb  App.o [1]
+App::getMinutesElapsedInShift(unsigned short, unsigned short, unsigned short)
+                         0x800'0207   0x5c  Code  Gb  App.o [1]
+App::getShiftDurationMinutes(unsigned short, unsigned short)
+                         0x800'01d9   0x2e  Code  Gb  App.o [1]
+App::handleShortPress(unsigned char)
+                         0x800'0a03   0x34  Code  Gb  App.o [1]
+App::init(RTC_DS1307 *, LedBoard *, Feedback *, RFInput *, ModbusDMA *, GpioPin *)
+                         0x800'0131   0x54  Code  Gb  App.o [1]
+App::isValidInput(unsigned char)
+                         0x800'0465   0x88  Code  Gb  App.o [1]
+App::loadNVRAM()         0x800'0185   0x4e  Code  Gb  App.o [1]
+App::loadToBuf(unsigned short, unsigned short, unsigned short)
+                         0x800'0ac1   0x90  Code  Gb  App.o [1]
+App::loop()              0x800'0fbd   0xe8  Code  Gb  App.o [1]
+App::onNormal(unsigned char)
+                         0x800'093f   0x2c  Code  Gb  App.o [1]
+App::onSetting(unsigned char)
+                         0x800'0975   0x8e  Code  Gb  App.o [1]
+App::onTestLed(unsigned char)
+                         0x800'096b    0xa  Code  Gb  App.o [1]
+App::saveData()          0x800'0b7b  0x100  Code  Gb  App.o [1]
+App::stateHandlers       0x800'26e4   0x38  Data  Gb  App.o [1]
+App::syncControl()       0x800'05d1   0x84  Code  Gb  App.o [1]
+App::syncModbus()        0x800'07f1  0x112  Code  Gb  App.o [1]
+App::syncModbus(){5}{6}::lp
+                        0x2000'07e8    0x4  Data  Lc  App.o [1]
+App::syncProdRegs()      0x800'06f3   0x3e  Code  Gb  App.o [1]
+App::syncShiftRegs()     0x800'0655   0x9e  Code  Gb  App.o [1]
+App::syncTimeRegs()      0x800'0737   0xba  Code  Gb  App.o [1]
+App::tryUpdateShifts(unsigned short, unsigned short, unsigned short, unsigned short, unsigned short, unsigned short)
+                         0x800'04ed   0x90  Code  Gb  App.o [1]
+App::updateDisplay()     0x800'0c7b  0x2b2  Code  Gb  App.o [1]
+App::updateDisplay()::lastRead
+                        0x2000'07d0    0x4  Data  Lc  App.o [1]
+App::updateDisplay()::lastRefresh
+                        0x2000'07cc    0x4  Data  Lc  App.o [1]
+App::updateProductionLogic()
+                         0x800'02cb  0x182  Code  Gb  App.o [1]
+App::updateProductionLogic()::lastCalcTime
+                        0x2000'07e4    0x4  Data  Lc  App.o [1]
+BusFault_Handler         0x800'2857    0x2  Code  Gb  stm32f1xx_it.o [1]
+CSTACK$$Base            0x2000'07f8          --   Gb  - Linker created -
+CSTACK$$Limit           0x2000'17f8          --   Gb  - Linker created -
+DEFAULT_MAP              0x800'2654   0x10  Data  Lc  RFInput.o [1]
+DMA1_Channel2_IRQHandler
+                         0x800'2331    0xe  Code  Gb  main.o [1]
+DMA1_Channel7_IRQHandler
+                         0x800'2315    0xe  Code  Gb  main.o [1]
+DWT_Init()               0x800'1367   0x20  Code  Gb  SystemUtils.o [1]
+DebugMon_Handler         0x800'285d    0x2  Code  Gb  stm32f1xx_it.o [1]
+Delay_us(unsigned int)   0x800'1387   0x1c  Code  Gb  SystemUtils.o [1]
+EXTI0_IRQHandler         0x800'25e1    0xe  Code  Gb  RFInput.o [1]
+EXTI3_IRQHandler         0x800'25ef    0xe  Code  Gb  RFInput.o [1]
+EXTI4_IRQHandler         0x800'2601    0xe  Code  Gb  RFInput.o [1]
+EXTI9_5_IRQHandler       0x800'260f    0xe  Code  Gb  RFInput.o [1]
+Feedback::Feedback(GpioPin, bool, GpioPin, bool)
+                         0x800'13c9   0x2e  Code  Gb  Feedback.o [1]
+Feedback::beep(unsigned char, unsigned short, unsigned short)
+                         0x800'1451   0x30  Code  Gb  Feedback.o [1]
+Feedback::init()         0x800'13f7   0x32  Code  Gb  Feedback.o [1]
+Feedback::toggleLed()    0x800'143f    0xc  Code  Gb  Feedback.o [1]
+Feedback::trigger()      0x800'144b    0x6  Code  Gb  Feedback.o [1]
+Feedback::update()       0x800'1481   0x7a  Code  Gb  Feedback.o [1]
+Feedback::writeBuzz(bool)
+                         0x800'1429   0x16  Code  Gb  Feedback.o [1]
+GpioPin::GpioPin(GPIO_TypeDef *, unsigned short)
+                         0x800'2111    0xe  Code  Gb  GpioPin.o [1]
+GpioPin::init(GpioPin::Mode)
+                         0x800'211f   0x50  Code  Gb  GpioPin.o [1]
+GpioPin::read() const    0x800'2183   0x10  Code  Gb  SoftI2C.o [1]
+HardFault_Handler        0x800'2853    0x2  Code  Gb  stm32f1xx_it.o [1]
+LedBoard::LedBoard(GpioPin, GpioPin, GpioPin, bool)
+                         0x800'1b61   0x54  Code  Gb  LedBoard.o [1]
+LedBoard::REMAP_LUT     0x2000'066c  0x100  Data  Gb  LedBoard.o [1]
+LedBoard::calculateRemap(unsigned char)
+                         0x800'1bb5   0x42  Code  Gb  LedBoard.o [1]
+LedBoard::commit()       0x800'1d75   0x38  Code  Gb  LedBoard.o [1]
+LedBoard::init(TIM_TypeDef *, DMA_Channel_TypeDef *, unsigned char const *, bool const *)
+                         0x800'1bf7  0x11e  Code  Gb  LedBoard.o [1]
+LedBoard::irqHandlerTransferComplete()
+                         0x800'1df1   0x5e  Code  Gb  LedBoard.o [1]
+LedBoard::isLutInit     0x2000'07f0    0x1  Data  Gb  LedBoard.o [1]
+LedBoard::prepareDmaBuffer()
+                         0x800'1d15   0x60  Code  Gb  LedBoard.o [1]
+LedBoard::scan()         0x800'1dad   0x44  Code  Gb  LedBoard.o [1]
+LedBoard::setDig(int, int, unsigned char, bool)
+                         0x800'1f27   0x42  Code  Gb  LedBoard.o [1]
+LedBoard::setDot(int, int, bool)
+                         0x800'1f69   0x42  Code  Gb  LedBoard.o [1]
+LedBoard::setNum(int, int)
+                         0x800'1e7d   0x66  Code  Gb  LedBoard.o [1]
+LedBoard::setNumZero(int, int)
+                         0x800'1ee3   0x44  Code  Gb  LedBoard.o [1]
+MemManage_Handler        0x800'2855    0x2  Code  Gb  stm32f1xx_it.o [1]
+ModbusDMA::ModbusDMA(USART_TypeDef *, DMA_Channel_TypeDef *, DMA_Channel_TypeDef *, GpioPin)
+                         0x800'1663   0x38  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::calculateCRC(unsigned char const *, unsigned short)
+                         0x800'17cb   0x32  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::checkLimit(unsigned short, unsigned short)
+                         0x800'17fd   0x1c  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::init(unsigned int, unsigned char)
+                         0x800'169b  0x128  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::irqHandlerIdle()
+                         0x800'1aab   0x4a  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::irqHandlerTx()
+                         0x800'1af5   0x3c  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::isDataChanged()
+                         0x800'1897    0xe  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::isFeedbackReq()
+                         0x800'18a5    0xe  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::poll()        0x800'18b3   0x30  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::processFrame()
+                         0x800'18e3  0x1c8  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::read(unsigned short)
+                         0x800'187b   0x10  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::sendDMA(unsigned char *, unsigned short)
+                         0x800'1819   0x32  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::sendException(unsigned char, unsigned char)
+                         0x800'184b   0x30  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::setModeRX()   0x800'217b    0x8  Code  Gb  ModbusDMA.o [1]
+ModbusDMA::write(unsigned short, unsigned short)
+                         0x800'188b    0xc  Code  Gb  ModbusDMA.o [1]
+NMI_Handler              0x800'2851    0x2  Code  Gb  stm32f1xx_it.o [1]
+PendSV_Handler           0x800'285f    0x2  Code  Gb  stm32f1xx_it.o [1]
+REMOTE_MAP               0x800'2448   0x10  Data  Lc  main.o [1]
+RFInput::init(unsigned char const *)
+                         0x800'24d1   0xcc  Code  Gb  RFInput.o [1]
+RFInput::init(unsigned char const *)::[lambda(GPIO_TypeDef *, unsigned short) (instance 1)]::operator ()(GPIO_TypeDef *, unsigned short) const
+                         0x800'2459   0x48  Code  Lc  RFInput.o [1]
+RFInput::keyMap         0x2000'07e0    0x4  Data  Gb  RFInput.o [1]
+RFInput::logicalKey     0x2000'07dc    0x1  Data  Gb  RFInput.o [1]
+RFInput::updateState()   0x800'25a9   0x38  Code  Gb  RFInput.o [1]
+RTC_DS1307::RTC_DS1307(SoftI2C &)
+                         0x800'1105    0x4  Code  Gb  RTC_DS1307.o [1]
+RTC_DS1307::bcd2dec(unsigned char)
+                         0x800'1109   0x14  Code  Gb  RTC_DS1307.o [1]
+RTC_DS1307::init()       0x800'111d    0x6  Code  Gb  RTC_DS1307.o [1]
+RTC_DS1307::readRam(unsigned char)
+                         0x800'12a9   0x4c  Code  Gb  RTC_DS1307.o [1]
+RTC_DS1307::readTime()   0x800'1123   0x82  Code  Gb  RTC_DS1307.o [1]
+RTC_DS1307::setTime(unsigned char, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char)
+                         0x800'11ad   0xae  Code  Gb  RTC_DS1307.o [1]
+RTC_DS1307::writeRam(unsigned char, unsigned short)
+                         0x800'125b   0x34  Code  Gb  RTC_DS1307.o [1]
+Region$$Table$$Base      0x800'277c          --   Gb  - Linker created -
+Region$$Table$$Limit     0x800'27a4          --   Gb  - Linker created -
+SHT$$INIT_ARRAY$$Base    0x800'2940          --   Gb  - Linker created -
+SHT$$INIT_ARRAY$$Limit   0x800'2944          --   Gb  - Linker created -
+SHT$$PREINIT_ARRAY$$Base
+                         0x800'2940          --   Gb  - Linker created -
+SHT$$PREINIT_ARRAY$$Limit
+                         0x800'2940          --   Gb  - Linker created -
+SVC_Handler              0x800'285b    0x2  Code  Gb  stm32f1xx_it.o [1]
+SoftI2C::SoftI2C(GpioPin, GpioPin)
+                         0x800'1fab   0x1c  Code  Gb  SoftI2C.o [1]
+SoftI2C::delayHalfCycle()
+                         0x800'1fc7    0x6  Code  Gb  SoftI2C.o [1]
+SoftI2C::init()          0x800'1fcd   0x22  Code  Gb  SoftI2C.o [1]
+SoftI2C::readByte(bool)
+                         0x800'20a9   0x62  Code  Gb  SoftI2C.o [1]
+SoftI2C::start()         0x800'1fef   0x2a  Code  Gb  SoftI2C.o [1]
+SoftI2C::stop()          0x800'2019   0x30  Code  Gb  SoftI2C.o [1]
+SoftI2C::writeByte(unsigned char)
+                         0x800'2049   0x60  Code  Gb  SoftI2C.o [1]
+SysTick_Handler          0x800'1357    0xa  Code  Gb  SystemUtils.o [1]
+SystemClock_Config_72MHz()
+                         0x800'12f5   0x4c  Code  Gb  SystemUtils.o [1]
+SystemClock_Config_Tick()
+                         0x800'1341   0x16  Code  Gb  SystemUtils.o [1]
+SystemInit               0x800'293d    0x2  Code  Gb  system_stm32f1xx.o [2]
+USART3_IRQHandler        0x800'2323    0xe  Code  Gb  main.o [1]
+UsageFault_Handler       0x800'2859    0x2  Code  Gb  stm32f1xx_it.o [1]
+[local to ModbusDMA_cpp]::__NVIC_EnableIRQ(IRQn_Type)
+                         0x800'162d   0x18  Code  Lc  ModbusDMA.o [1]
+[local to ModbusDMA_cpp]::__NVIC_SetPriority(IRQn_Type, unsigned int)
+                         0x800'1645   0x1e  Code  Lc  ModbusDMA.o [1]
+[local to RFInput_cpp]::__NVIC_EnableIRQ(IRQn_Type)
+                         0x800'24a1   0x16  Code  Lc  RFInput.o [1]
+[local to RFInput_cpp]::__NVIC_SetPriority(IRQn_Type, unsigned int)
+                         0x800'24b7   0x1a  Code  Lc  RFInput.o [1]
+[local to main_cpp]::BoardConfig::LED_FLIP_MAP
+                         0x800'243c    0xc  Data  Lc  main.o [1]
+[local to main_cpp]::BoardConfig::LED_FONT
+                         0x800'2430    0xc  Data  Lc  main.o [1]
+__aeabi_ldiv0            0x800'2171         Code  Gb  I64DivZer.o [4]
+__aeabi_memclr           0x800'2175         Code  Gb  ABImemclr.o [4]
+__call_ctors             0x800'27c5   0x18  Code  Gb  cppinit.o [3]
+__cmain                  0x800'27dd         Code  Gb  cmain.o [4]
+__exit                   0x800'2811   0x14  Code  Gb  exit.o [5]
+__iar_Memset_word        0x800'2195         Code  Gb  ABImemset.o [4]
+__iar_copy_init3         0x800'14fb   0x2a  Code  Gb  copy_init3.o [4]
+__iar_cstart_call_ctors
+                         0x800'27a5   0x20  Code  Gb  cmain_call_ctors.o [4]
+__iar_data_init3         0x800'2755   0x28  Code  Gb  data_init.o [4]
+__iar_debug_exceptions   0x800'162a    0x1  Data  Gb  unwind_debug.o [5]
+__iar_program_start      0x800'2825         Code  Gb  cstartup_M.o [4]
+__iar_small_uldivmod     0x800'1525         Code  Gb  I64DivMod_small.o [4]
+__iar_tls$$INIT_ARRAY$$Base
+                         0x800'2944          --   Gb  - Linker created -
+__iar_tls$$INIT_ARRAY$$Limit
+                         0x800'2944          --   Gb  - Linker created -
+__iar_zero_init3         0x800'271d   0x38  Code  Gb  zero_init3.o [4]
+__low_level_init         0x800'27fb    0x4  Code  Gb  low_level_init.o [3]
+__sti__routine           0x800'21f5  0x120  Code  Lc  main.o [1]
+__vector_table           0x800'0000         Data  Gb  startup_stm32f103xe.o [2]
+_call_main               0x800'27e9         Code  Gb  cmain.o [4]
+_exit                    0x800'2805         Code  Gb  cexit.o [4]
+app                     0x2000'060c   0x60  Data  Gb  main.o [1]
+exit                     0x800'27ff    0x4  Code  Gb  exit.o [3]
+fb                      0x2000'0384   0x2c  Data  Gb  main.o [1]
+g_ledPtr                0x2000'0000    0x4  Data  Gb  main.o [1]
+g_mbPtr                 0x2000'0004    0x4  Data  Gb  main.o [1]
+i2c                     0x2000'000c   0x18  Data  Gb  main.o [1]
+led                     0x2000'0030  0x354  Data  Gb  main.o [1]
+main                     0x800'2341   0xb4  Code  Gb  main.o [1]
+mb                      0x2000'03bc  0x250  Data  Gb  main.o [1]
+millis()                 0x800'1361    0x6  Code  Gb  SystemUtils.o [1]
+msTicks                 0x2000'07ec    0x4  Data  Gb  SystemUtils.o [1]
+pinBtnProd              0x2000'03b0    0xc  Data  Gb  main.o [1]
+pinFbBuzz               0x2000'07b4    0xc  Data  Gb  main.o [1]
+pinFbLed                0x2000'07a8    0xc  Data  Gb  main.o [1]
+pinLedCk                0x2000'0784    0xc  Data  Gb  main.o [1]
+pinLedDt                0x2000'079c    0xc  Data  Gb  main.o [1]
+pinLedSt                0x2000'0790    0xc  Data  Gb  main.o [1]
+pinModbusDE             0x2000'07c0    0xc  Data  Gb  main.o [1]
+pinScl                  0x2000'076c    0xc  Data  Gb  main.o [1]
+pinSda                  0x2000'0778    0xc  Data  Gb  main.o [1]
+rf                      0x2000'0008    0x1  Data  Gb  main.o [1]
+rtc                     0x2000'0024    0xc  Data  Gb  main.o [1]
+
+
+[1] = D:\IAR workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Application\User\Core
+[2] = D:\IAR workspace\STM32_STANDARD\EWARM\STM32_BOARD\Obj\Drivers\CMSIS
+[3] = dl7M_tln.a
+[4] = rt7M_tl.a
+[5] = shb_l.a
+
+  10'327 bytes of readonly  code memory
+     237 bytes of readonly  data memory
+   6'129 bytes of readwrite data memory
+
+Errors: none
+Warnings: none

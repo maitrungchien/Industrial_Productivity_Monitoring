@@ -1,0 +1,36 @@
+{
+    "configurations": [
+        {
+            "name": "Win32",
+            "includePath": [
+                "D:\\IAR workspace\\STM32_STANDARD\\Drivers\\CMSIS\\Device\\ST\\STM32F1xx\\Include",
+                "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\inc\\c",
+                "C:\\Program Files\\IAR Systems\\Embedded Workbench 9.0\\arm\\src"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ]
+        },
+        {
+            "name": "IAR",
+            "includePath": [
+                "d:/IAR workspace/STM32_STANDARD/**"
+            ],
+            "defines": [
+                "USE_HAL_DRIVER",
+                "STM32F103xE"
+            ],
+            "intelliSenseMode": "gcc-arm",
+            "cStandard": "c11",
+            "cppStandard": "c++11",
+            "mergeConfigurations": false,
+            "recursiveIncludes": {},
+            "browse": {
+                "limitSymbolsToIncludedHeaders": true
+            }
+        }
+    ],
+    "version": 4
+}
